@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Laulanet.Projet_JFX.CreateClientController"
+            prefWidth="700"
+            prefHeight="500">
+
+    <children>
+
+        <!-- Conteneur principal -->
+        <VBox spacing="25"
+              AnchorPane.topAnchor="0.0"
+              AnchorPane.bottomAnchor="0.0"
+              AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0">
+
+            <padding>
+                <Insets top="20" right="40" bottom="20" left="40"/>
+            </padding>
+
+            <!-- En-tête -->
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Créer un nouveau client">
+                    <font>
+                        <Font size="26"/>
+                    </font>
+                </Label>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Retour"
+                        onAction="#retour"
+                        prefWidth="90"/>
+            </HBox>
+
+            <!-- Formulaire -->
+            <GridPane hgap="20" vgap="15">
+
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="30"/>
+                </columnConstraints>
+
+                <!-- Ligne 1 -->
+                <Label text="Prénom :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtField_prenom" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Nom :" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtField_nom" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <!-- Ligne 2 -->
+                <Label text="Genre :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <HBox spacing="15" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <RadioButton fx:id="radio_homme" text="Homme">
+                        <toggleGroup>
+                            <ToggleGroup fx:id="genre"/>
+                        </toggleGroup>
+                    </RadioButton>
+                    <RadioButton fx:id="radio_femme" text="Femme" toggleGroup="$genre"/>
+                </HBox>
+
+                <Label text="Catégorie :" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="combo_categorie"
+                          GridPane.rowIndex="1"
+                          GridPane.columnIndex="3"/>
+
+                <!-- Ligne 3 -->
+                <Label text="Date de naissance :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="txtField_daten" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Email :" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtField_email" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <!-- Ligne 4 -->
+                <Label text="Adresse :" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtField_adresse"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"
+                           GridPane.columnSpan="3"/>
+
+                <!-- Ligne 5 -->
+                <Label text="Téléphone :" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtField_tel" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <!-- Bouton validation -->
+            <HBox alignment="CENTER">
+                <Button text="Créer le client"
+                        onAction="#insert_client_bouton"
+                        prefWidth="220"
+                        prefHeight="45"/>
+            </HBox>
+
+        </VBox>
+
+    </children>
+</AnchorPane>
